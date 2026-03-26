@@ -1,0 +1,3 @@
+%%{init: {'themeVariables': { 'fontSize': '13px'}}}%%
+flowchart LR
+  Q([User query]) --> I[Intent + mode] --> F[Parse filters] --> P[Retrieval strategy] --> S[Primary search] --> X[Expand ± neighbors] --> D[Dedupe & rerank] --> M[Episode metadata] --> O[Structured output] --> Y[Grounded synthesis] --> R([Response])

@@ -83,6 +83,9 @@ docs/_build/
 .pybuilder/
 target/
 
+# Workshop feedback (local session data)
+workshop/data/feedback.jsonl
+
 # Jupyter Notebook
 .ipynb_checkpoints
 

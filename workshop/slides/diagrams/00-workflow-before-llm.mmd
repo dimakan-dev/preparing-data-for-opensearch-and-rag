@@ -1,0 +1,12 @@
+flowchart LR
+  subgraph before_llm["Before the LLM"]
+    A[Intent] --> B[Strategy]
+    B --> C[Search]
+    C --> D[Expand]
+    D --> E[Rerank]
+    E --> F[Metadata]
+    F --> G[Format]
+  end
+  subgraph gen["Generation"]
+    G --> H[Grounded summary]
+  end

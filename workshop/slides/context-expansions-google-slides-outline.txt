@@ -1,0 +1,41 @@
+GOOGLE SLIDES OUTLINE — copy each block into a new slide (title = first line, body = bullets).
+
+────────────────────────────────────────
+SLIDE 1 — TITLE
+
+Context expansion
+
+What it is: after primary search returns matching transcript chunks, we fetch neighboring chunks in the same episode (±1 around each top hit).
+
+────────────────────────────────────────
+SLIDE 2 — TITLE
+
+What expansions do semantically
+
+• Primary search returns short slices of episodes — the best-matching chunks.
+• Expansion runs a local follow-up query per top hit: same show, timestamps near that chunk, ordered in time.
+• You go from one matching snippet to that snippet plus what came right before and after in the same episode.
+
+────────────────────────────────────────
+SLIDE 3 — TITLE
+
+Why we need expansions
+
+• Ideas span chunks — the retriever may only surface the middle of a thought; neighbors carry setup, definitions, or the payoff.
+• Richer evidence — reranking and answering work better with local continuity (who said what, what “it” refers to).
+• Efficient — we don’t widen global search blindly; we expand only around strong hits.
+
+────────────────────────────────────────
+SLIDE 4 — TITLE
+
+Takeaway
+
+Stitch context around strong matches instead of flooding retrieval with unrelated chunks.
+
+────────────────────────────────────────
+SLIDE 5 — TITLE
+
+In this codebase
+
+• Top up to 3 hits → each gets ±1 neighbor chunk in-episode (expand_hit_context).
+• Debug: opensearch_expansions includes “anchor” (episode title, chunk_id, timestamp_start) — the center chunk each expansion query was built around.
