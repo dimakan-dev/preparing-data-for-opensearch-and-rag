@@ -9,6 +9,27 @@ This Streamlit app provides an interactive interface for the RAG (Retrieval-Augm
 - 📊 **Interactive Results**: View search results with similarity scores
 - 📚 **Source Citations**: See which episodes/documents were used to generate responses
 - 💬 **Streaming Responses**: Watch AI responses generate in real-time
+- 🧠 **Lightweight Agent Layer**: Optional query-mode orchestration on top of existing retrieval
+
+## Agent Architecture (Lightweight)
+
+The app now includes a thin orchestration module in `workshop/agent/`:
+
+- `planner.py`: rule-based query classification (`qa`, `research`, `clips`, `compare`, `learning_path`) and retrieval strategy planning
+- `tools/transcript_search.py`: wraps existing OpenSearch retrieval paths (semantic/keyword/hybrid)
+- `tools/context_expander.py`: expands nearby chunks around timestamped hits
+- `tools/metadata_lookup.py`: fetches episode-level metadata
+- `tools/reranker.py`: dedupes and merges overlapping results
+- `formatter.py`: mode-specific structured output shaping
+- `service.py`: `AgentService.run(query, mode)` orchestration entrypoint
+
+Flow:
+1. Resolve mode (or classify in `Auto`)
+2. Select retrieval strategy
+3. Retrieve transcript hits
+4. Expand context
+5. Rerank and dedupe
+6. Return grounded structured response for Streamlit rendering
 
 ## Prerequisites
 
@@ -36,6 +57,25 @@ streamlit run streamlit_app.py
 ```
 
 The app will open in your default web browser at `http://localhost:8501`
+
+### Retrieval confidence and feedback
+
+- After each answer, expand **Retrieval confidence** for a heuristic score (based on chunk scores, hit counts, and episode spread — not a calibrated probability).
+- Use **Feedback** to save thumbs up/down and optional comments to `workshop/data/feedback.jsonl` (gitignored; may contain query text).
+
+### Feedback dashboard (webinars)
+
+Run a **second** Streamlit process so you can keep the search UI full-screen and share the dashboard when debriefing:
+
+```bash
+# Terminal 1 — search app (default port 8501)
+streamlit run streamlit_app.py
+
+# Terminal 2 — read-only feedback dashboard (e.g. port 8502)
+streamlit run feedback_dashboard.py --server.port 8502
+```
+
+Open `http://localhost:8502` for KPIs, charts, recent rows (queries truncated by default), and CSV download.
 
 ## Usage
 

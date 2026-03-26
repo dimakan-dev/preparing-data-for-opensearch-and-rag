@@ -1,13 +1,17 @@
+altair
 arrow
+pandas
 ipywidgets
 jupyter
 langchain
 langchain_community
 langchain-huggingface
 langchain-openai
+langchain-google-genai
 opensearch-py
 python-dotenv
 python-frontmatter
 sentence-transformers
 streamlit
 langchain-ollama
+google-adk
